@@ -968,15 +968,17 @@
 
     const items = [
       {
-        id: "pokemon",
-        title: "Pokémon TCG 30th Celebration Elite Trainer Box (1 Full-Art Promo-Karte, 9 Boosterpacks & Premium-Zubehör)",
-        price: 150.30,
-        shipping: 7.49,
-        shippingText: "+ 7,49 € Versand",
-        img: "pokemon.jpg",
-        fallbackEmoji: "⚡",
-        tags: [{ text: "Nicht so wichtig", cls: "" }],
-        note: "Ich hab leider keine zum normalen Preis erhalten :(",
+        id: "buch",
+        title: "Wunsch-Buch (E-Book oder Druckausgabe)",
+        price: 12.99,
+        isBook: true,
+        bookFormat: "print", // "ebook" = 4.99, "print" = 12.99
+        shipping: 0,
+        shippingText: "Format frei wählbar",
+        img: "buch.jpg",
+        fallbackEmoji: "📖",
+        tags: [{ text: "📚 Wunsch der Verlobten", cls: "" }],
+        note: "Das Buch hat sich meine Verlobte gewünscht.",
         approved: false
       },
       {
@@ -1040,17 +1042,15 @@
         approved: false
       },
       {
-        id: "buch",
-        title: "Wunsch-Buch (E-Book oder Druckausgabe)",
-        price: 12.99,
-        isBook: true,
-        bookFormat: "print", // "ebook" = 4.99, "print" = 12.99
-        shipping: 0,
-        shippingText: "Format frei wählbar",
-        img: "buch.jpg",
-        fallbackEmoji: "📖",
-        tags: [{ text: "📚 Wunsch der Verlobten", cls: "" }],
-        note: "Das Buch hat sich meine Verlobte gewünscht.",
+        id: "pokemon",
+        title: "Pokémon TCG 30th Celebration Elite Trainer Box (1 Full-Art Promo-Karte, 9 Boosterpacks & Premium-Zubehör)",
+        price: 150.30,
+        shipping: 7.49,
+        shippingText: "+ 7,49 € Versand",
+        img: "pokemon.jpg",
+        fallbackEmoji: "⚡",
+        tags: [{ text: "Nicht so wichtig", cls: "" }],
+        note: "Ich hab leider keine zum normalen Preis erhalten :(",
         approved: false
       }
     ];
