@@ -565,4 +565,962 @@
       color: var(--gold);
       border: 1px solid rgba(251, 191, 36, 0.4);
       border-radius: 10px;
-      padding: 1
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .btn-amazon:hover {
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    /* Twitch Chat Sidebar */
+    .chat-box {
+      background: #121420;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      position: sticky;
+      top: 56px;
+      display: flex;
+      flex-direction: column;
+      height: 640px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .chat-header {
+      background: #181b2c;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #f87171;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.86rem;
+    }
+
+    .chat-msg {
+      line-height: 1.35;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-user {
+      font-weight: 800;
+      margin-right: 5px;
+    }
+
+    .chat-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #181b2c;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Final Decision Box */
+    .decision-box {
+      margin-top: 34px;
+      background: linear-gradient(135deg, rgba(21, 24, 40, 0.96), rgba(30, 20, 50, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .decision-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .decision-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .decision-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      min-height: 64px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+      border: 2px solid #fca5a5;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35);
+      transition: left 0.16s cubic-bezier(0.22, 1, 0.36, 1), top 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s;
+      user-select: none;
+    }
+
+    .btn-no.escaped {
+      position: fixed;
+      z-index: 150;
+      margin: 0;
+    }
+
+    .escape-counter {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      min-height: 20px;
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #181b2c;
+      color: #fff;
+      border: 1px solid var(--twitch-light);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      z-index: 160;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Winter Footer */
+    .winter-footer {
+      margin-top: 40px;
+      position: relative;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .winter-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 190px;
+    }
+
+    .footer-credit {
+      background: #e2e8f0;
+      color: #1e293b;
+      text-align: center;
+      padding: 10px 16px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .chat-box {
+        position: static;
+        height: 380px;
+      }
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      .hero-deco-left,
+      .hero-deco-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Christmas Lights -->
+  <div class="lights-bar" id="lights-bar" aria-hidden="true"></div>
+
+  <!-- Snow Toggle -->
+  <button class="snow-toggle" id="snow-toggle" type="button">❄️ Schnee: Normal</button>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+      <!-- Left Christmas Tree + Gift SVG -->
+      <svg class="hero-deco-left" width="120" height="150" viewBox="0 0 120 150" fill="none" aria-hidden="true">
+        <rect x="47" y="118" width="16" height="24" rx="2" fill="#78350f"/>
+        <polygon points="55,14 20,66 90,66" fill="#15803d"/>
+        <polygon points="55,42 14,96 96,96" fill="#166534"/>
+        <polygon points="55,70 8,124 102,124" fill="#14532d"/>
+        <polygon points="55,4 58,12 66,12 60,17 62,25 55,20 48,25 50,17 44,12 52,12" fill="#fbbf24"/>
+        <circle cx="42" cy="56" r="4" fill="#ef4444"/>
+        <circle cx="67" cy="82" r="4" fill="#fbbf24"/>
+        <circle cx="36" cy="108" r="4" fill="#9146ff"/>
+        <circle cx="75" cy="112" r="4" fill="#ef4444"/>
+        <rect x="78" y="120" width="28" height="24" rx="3" fill="#ef4444"/>
+        <rect x="89" y="120" width="6" height="24" fill="#fbbf24"/>
+        <rect x="78" y="129" width="28" height="6" fill="#fbbf24"/>
+      </svg>
+
+      <!-- Right Christmas Tree + Gift SVG -->
+      <svg class="hero-deco-right" width="120" height="150" viewBox="0 0 120 150" fill="none" aria-hidden="true">
+        <rect x="57" y="118" width="16" height="24" rx="2" fill="#78350f"/>
+        <polygon points="65,14 30,66 100,66" fill="#15803d"/>
+        <polygon points="65,42 24,96 106,96" fill="#166534"/>
+        <polygon points="65,70 18,124 112,124" fill="#14532d"/>
+        <polygon points="65,4 68,12 76,12 70,17 72,25 65,20 58,25 60,17 54,12 62,12" fill="#fbbf24"/>
+        <circle cx="76" cy="58" r="4" fill="#fbbf24"/>
+        <circle cx="52" cy="86" r="4" fill="#9146ff"/>
+        <circle cx="84" cy="108" r="4" fill="#ef4444"/>
+        <rect x="12" y="120" width="28" height="24" rx="3" fill="#9146ff"/>
+        <rect x="23" y="120" width="6" height="24" fill="#fbbf24"/>
+        <rect x="12" y="129" width="28" height="6" fill="#fbbf24"/>
+      </svg>
+
+      <div class="hero-content">
+        <div class="badge-row">
+          <span class="badge badge-mod">⚔️ Mod-Antrag von BeastModeOn</span>
+          <span class="badge badge-case">📁 Aktenzeichen: Max Kreditkarte zum Glühen bringen</span>
+        </div>
+        <h1>🎄 Offizieller Mod-Weihnachtsantrag 2026 🎅</h1>
+        <div class="greeting-box">
+          „Hallo lieber TrySanta, nun geht ein weiteres Modjahr langsam dem Ende zu. Ich möchte mich an erster Stelle für die unzähligen geilen Streams und die Geschenke bedanken. Ich wünsche allen im Chat und dir schöne Feiertage!“
+          <div class="sig">— Dein Mod BeastModeOn ⚔️🎄</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+      <div class="panel">
+        <div class="panel-title">
+          <span>💱 Live-Währungsrechner</span>
+          <span id="curr-hint">Gesamtwert der Wunschliste</span>
+        </div>
+        <div class="currency-buttons" id="currency-buttons">
+          <button class="curr-btn active" data-curr="eur">💶 Euro (€)</button>
+          <button class="curr-btn" data-curr="booster">🃏 Pokémon Booster</button>
+          <button class="curr-btn" data-curr="doener">🥙 Döner</button>
+          <button class="curr-btn" data-curr="stream">⏱️ Stream-Sekunden</button>
+        </div>
+        <div class="total-display" id="total-display">587,26 €</div>
+        <div class="total-sub" id="total-sub">inkl. 11,89 € Versandkosten · 7 Artikel</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>🎅 TrySanta Ehrenmann-Barometer</span>
+          <span id="approved-count">0 / 7 genehmigt</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="ehrenmann-rank">Status: Kreditkarte noch kalt 🥶</span>
+          <span id="approved-sum">0,00 €</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid: Wishlist + Live Chat -->
+    <div class="main-grid">
+      <main>
+        <div class="items-grid" id="items-grid"></div>
+
+        <!-- Final Decision -->
+        <section class="decision-box">
+          <h2>🎁 Finale TrySanta-Entscheidung</h2>
+          <p>Max, der Chat schaut zu. Machst du BeastModeOn heute glücklich oder bricht im Chat gleich Chaos aus?</p>
+          <div class="decision-buttons">
+            <a
+              class="btn-yes"
+              id="btn-yes"
+              href="https://www.amazon.de/hz/wishlist/ls/2QWEWHW2HNU3G?ref_=wl_share"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ✅ Alles genehmigt! Ab zu Amazon 🎁
+            </a>
+            <button class="btn-no" id="btn-no" type="button">❌ Nö, zu teuer!</button>
+          </div>
+          <div class="escape-counter" id="escape-counter"></div>
+        </section>
+      </main>
+
+      <!-- Simulated Twitch Chat -->
+      <aside class="chat-box">
+        <div class="chat-header">
+          <span>💬 Trymacs Stream-Chat</span>
+          <span class="live-dot">LIVE</span>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-footer">⚔️ Moderiert von BeastModeOn · Weihnachtsspecial</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Winter Landscape Footer -->
+  <footer class="winter-footer">
+    <svg class="winter-svg" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,130 Q240,70 480,125 T960,120 T1440,135 L1440,200 L0,200 Z" fill="#cbd5e1"/>
+      <path d="M0,155 Q360,105 720,150 T1440,145 L1440,200 L0,200 Z" fill="#e2e8f0"/>
+      <!-- Trees on Hills -->
+      <g fill="#166534">
+        <polygon points="110,72 82,132 138,132"/>
+        <polygon points="165,88 142,138 188,138"/>
+        <polygon points="1260,76 1232,134 1288,134"/>
+        <polygon points="1330,62 1298,132 1362,132"/>
+      </g>
+      <!-- Gifts -->
+      <rect x="230" y="118" width="26" height="22" rx="2" fill="#ef4444"/>
+      <rect x="240" y="118" width="6" height="22" fill="#fbbf24"/>
+      <rect x="262" y="124" width="20" height="16" rx="2" fill="#9146ff"/>
+      <rect x="270" y="124" width="4" height="16" fill="#fbbf24"/>
+      <rect x="1165" y="120" width="26" height="22" rx="2" fill="#22c55e"/>
+      <rect x="1175" y="120" width="6" height="22" fill="#ef4444"/>
+      <!-- Little Sleigh -->
+      <path d="M680,128 Q710,138 745,126" stroke="#b45309" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="690" y="110" width="42" height="16" rx="4" fill="#dc2626"/>
+      <circle cx="705" cy="106" r="7" fill="#fbbf24"/>
+      <circle cx="720" cy="108" r="6" fill="#9146ff"/>
+    </svg>
+    <div class="footer-credit">
+      🎄 Frohe Weihnachten an Trymacs & den gesamten Chat! · Erstellt von Mod BeastModeOn ⚔️
+    </div>
+  </footer>
+
+  <script>
+    const WISHLIST_URL = "https://www.amazon.de/hz/wishlist/ls/2QWEWHW2HNU3G?ref_=wl_share";
+
+    const items = [
+      {
+        id: "pokemon",
+        title: "Pokémon TCG 30th Celebration Elite Trainer Box (1 Full-Art Promo-Karte, 9 Boosterpacks & Premium-Zubehör)",
+        price: 150.30,
+        shipping: 7.49,
+        shippingText: "+ 7,49 € Versand",
+        img: "pokemon.jpg",
+        fallbackEmoji: "⚡",
+        tags: [{ text: "Nicht so wichtig", cls: "" }],
+        note: "Ich hab leider keine zum normalen Preis erhalten :(",
+        approved: false
+      },
+      {
+        id: "rucksack",
+        title: "Dolly Noire Pokémon Rucksack Starters, Schwarz, 20 Liter, Ripstop-Polyester, Laptopfach",
+        price: 75.00,
+        shipping: 0,
+        shippingText: "Kostenlose Lieferung",
+        img: "rucksack.jpg",
+        fallbackEmoji: "🎒",
+        tags: [{ text: "🔥 Muss ich haben", cls: "tag-must" }],
+        note: "Kein Kommentar notwendig, bei dem geilen Design",
+        approved: false
+      },
+      {
+        id: "zelda",
+        title: "The Legend of Zelda: Ocarina of Time – Nintendo Switch 2 Edition",
+        price: 59.99,
+        shipping: 0,
+        shippingText: "Prime · Kostenlos",
+        img: "zelda.jpg",
+        fallbackEmoji: "🗡️",
+        tags: [{ text: "⭐ Bestseller · Switch 2", cls: "" }],
+        note: "Ein absoluter Pflicht-Klassiker für die Switch 2!",
+        approved: false
+      },
+      {
+        id: "cap",
+        title: "New Era NFL 9Fifty Snapback Cap – Buffalo Bills (Weiß)",
+        price: 30.00,
+        shipping: 4.40,
+        shippingText: "+ 4,40 € Versand",
+        img: "cap.jpg",
+        fallbackEmoji: "🏈",
+        tags: [{ text: "NFL · Buffalo Bills", cls: "" }],
+        note: "Mal was anderes als Fußball. GO BILLS",
+        approved: false
+      },
+      {
+        id: "auto",
+        title: "Dodge Challenger SRT Hellcat Polizeiauto Modell (1:22 Zinklegierung, Sound & Licht, Pull Back)",
+        price: 27.99,
+        shipping: 0,
+        shippingText: "Prime · Kostenlos",
+        img: "auto.jpg",
+        fallbackEmoji: "🚓",
+        tags: [{ text: "Nachwuchs-Mod", cls: "" }],
+        note: "Für meinen Kleinen – der hat zum Glück noch ein bisschen Zeit, bis er mich im Chat als Mod ablöst.",
+        approved: false
+      },
+      {
+        id: "portal",
+        title: "PlayStation Portal Remote-Player (Weiß)",
+        price: 238.99,
+        shipping: 0,
+        shippingText: "Prime · Kostenlos",
+        img: "portal.jpg",
+        fallbackEmoji: "🎮",
+        tags: [{ text: "↓ 0,01 € günstiger (war 239,00 €)", cls: "tag-deal" }],
+        note: "Damit ich neben meiner Verlobten weiterhin GTA zocken kann. #Happywife #Happylife",
+        approved: false
+      },
+      {
+        id: "buch",
+        title: "Wunsch-Buch (E-Book oder Druckausgabe)",
+        price: 12.99,
+        isBook: true,
+        bookFormat: "print", // "ebook" = 4.99, "print" = 12.99
+        shipping: 0,
+        shippingText: "Format frei wählbar",
+        img: "buch.jpg",
+        fallbackEmoji: "📖",
+        tags: [{ text: "📚 Wunsch der Verlobten", cls: "" }],
+        note: "Das Buch hat sich meine Verlobte gewünscht.",
+        approved: false
+      }
+    ];
+
+    let activeCurrency = "eur";
+
+    function formatCurrency(euroVal) {
+      if (activeCurrency === "eur") {
+        return euroVal.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      }
+      if (activeCurrency === "booster") {
+        const count = euroVal / 5.0;
+        return count.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Booster";
+      }
+      if (activeCurrency === "doener") {
+        const count = euroVal / 7.5;
+        return count.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " Döner";
+      }
+      if (activeCurrency === "stream") {
+        const secs = Math.max(1, Math.round(euroVal / 1.8));
+        return secs.toLocaleString("de-DE") + " Stream-Sek.";
+      }
+      return euroVal.toFixed(2) + " €";
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("items-grid");
+      grid.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "item-card" + (item.approved ? " approved" : "");
+
+        const tagsHtml = item.tags
+          .map((t) => `<span class="tag ${t.cls}">${t.text}</span>`)
+          .join("");
+
+        const bookToggleHtml = item.isBook
+          ? `
+            <div class="format-toggle">
+              <button type="button" class="format-btn ${item.bookFormat === "ebook" ? "active" : ""}" data-id="${item.id}" data-fmt="ebook">
+                📱 E-Book (4,99 €)
+              </button>
+              <button type="button" class="format-btn ${item.bookFormat === "print" ? "active" : ""}" data-id="${item.id}" data-fmt="print">
+                📖 Druckausgabe (12,99 €)
+              </button>
+            </div>
+          `
+          : "";
+
+        card.innerHTML = `
+          <div class="approved-stamp">✅ GENEHMIGT</div>
+          <div class="item-img-wrap">
+            <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback">
+              <span>${item.fallbackEmoji}</span>
+              <small>${item.img}</small>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-tags">${tagsHtml}</div>
+            <h3 class="item-title">${item.title}</h3>
+            <div class="price-row">
+              <span class="item-price">${formatCurrency(item.price)}</span>
+              <span class="item-shipping">${item.shippingText}</span>
+            </div>
+            ${bookToggleHtml}
+            <div class="mod-note">
+              <div class="mod-note-label">💬 Mod-Notiz</div>
+              <div class="mod-note-text">${item.note}</div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-approve" data-approve="${item.id}">
+                ${item.approved ? "✅ Im Warenkorb" : "🎅 Genehmigen / Kaufen"}
+              </button>
+              <a class="btn-amazon" href="${WISHLIST_URL}" target="_blank" rel="noopener noreferrer" title="Zur Amazon-Wunschliste">
+                Amazon ↗
+              </a>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Attach book format events
+      grid.querySelectorAll(".format-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const fmt = btn.dataset.fmt;
+          const book = items.find((i) => i.id === id);
+          if (!book) return;
+          book.bookFormat = fmt;
+          book.price = fmt === "ebook" ? 4.99 : 12.99;
+          renderItems();
+          updateDashboard();
+          showToast(fmt === "ebook" ? "📱 Auf E-Book (4,99 €) umgestellt!" : "📖 Auf Druckausgabe (12,99 €) umgestellt!");
+        });
+      });
+
+      // Attach approve events
+      grid.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.approve;
+          const item = items.find((i) => i.id === id);
+          if (!item) return;
+          item.approved = !item.approved;
+          renderItems();
+          updateDashboard();
+          if (item.approved) {
+            launchConfetti(55);
+            showToast(`🎅 TrySanta gönnt: ${item.title.slice(0, 38)}...`);
+            pushCustomChat(`W TRYSANTA!! Er hat einfach gegönnt! 🎁🔥`);
+          }
+        });
+      });
+    }
+
+    function updateDashboard() {
+      const totalGoods = items.reduce((s, i) => s + i.price, 0);
+      const totalShipping = items.reduce((s, i) => s + i.shipping, 0);
+      const grandTotal = totalGoods + totalShipping;
+
+      document.getElementById("total-display").textContent = formatCurrency(grandTotal);
+      document.getElementById("total-sub").textContent =
+        `inkl. ${totalShipping.toLocaleString("de-DE", { minimumFractionDigits: 2 })} € Versand · ${items.length} Artikel`;
+
+      const approvedItems = items.filter((i) => i.approved);
+      const approvedTotal = approvedItems.reduce((s, i) => s + i.price + i.shipping, 0);
+      const pct = (approvedItems.length / items.length) * 100;
+
+      document.getElementById("approved-count").textContent = `${approvedItems.length} / ${items.length} genehmigt`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("approved-sum").textContent = formatCurrency(approvedTotal);
+
+      let rank = "Status: Kreditkarte noch kalt 🥶";
+      if (approvedItems.length >= 1 && approvedItems.length <= 2) rank = "Status: Kreditkarte wärmt auf 🔥";
+      else if (approvedItems.length >= 3 && approvedItems.length <= 4) rank = "Status: Solider Ehrenmann-Modus 😎";
+      else if (approvedItems.length >= 5 && approvedItems.length <= 6) rank = "Status: TrySanta komplett im Rausch 🎅⚡";
+      else if (approvedItems.length === items.length) {
+        rank = "Status: 100% ABSOLUTER EHRENMANN! 👑🎄";
+        launchConfetti(140);
+      }
+      document.getElementById("ehrenmann-rank").textContent = rank;
+    }
+
+    // Currency switcher
+    document.querySelectorAll(".curr-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".curr-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCurrency = btn.dataset.curr;
+        renderItems();
+        updateDashboard();
+      });
+    });
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    // Christmas Lights Generator
+    (function buildLights() {
+      const bar = document.getElementById("lights-bar");
+      const classes = ["bulb-red", "bulb-gold", "bulb-green", "bulb-purple"];
+      const count = Math.max(18, Math.floor(window.innerWidth / 46));
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("span");
+        b.className = "light-bulb " + classes[i % classes.length];
+        bar.appendChild(b);
+      }
+    })();
+
+    // Twitch Chat with 75+ unique names (Fisher-Yates Shuffle)
+    const chatUserPool = [
+      "KnxckOut99", "Lukas_HH", "MomoSpielt", "Fabi_040", "NordicVibe", "KuchenKrieger",
+      "SaltyLeon", "TimoReturns", "PikaPika_DE", "CrunchyBrot", "ZockerMatti", "MaxiKingTV",
+      "Veloce_98", "BrotMitSenf", "ElGato_DE", "NilsAmLimit", "KaffeeJunkie7", "SchokiMan",
+      "RumbleJannik", "TryHard_Tobi", "Mirco_RL", "Fynn_2003", "Kilian_GG", "SchnitzelBube",
+      "BananenBrot42", "PixelPaule", "DerEchteJonas", "Hannes_HD", "Svenja_x3", "LinaStreamt",
+      "Melli_97", "KevinKeinPlan", "BastiFantasti", "Olli_Official", "Domi_Plays", "Nico_V2",
+      "Julez_DE", "Marvin_MUC", "Patrik_K", "Gönnjamin99", "EhrenElias", "SockenMörder",
+      "DönerMitAllem", "KartoffelKing", "FluffyPandaDE", "Benny_B", "Alina_xD", "Sarah_0815",
+      "TomTom_95", "Julian_XP", "RobinHood_DE", "Moritz_M", "Pascal_GG", "Chrissi_TV",
+      "Matze_89", "Hendrik_HH", "SimonSaysGG", "Felix_FFM", "Katha_Plays", "Laura_L",
+      "Tarik_99", "Yusuf_DE", "Deniz_Live", "Emre_GG", "Samir_07", "Luca_B", "Noah_2k",
+      "Paul_P", "Elias_NRW", "Fabian_96", "Klara_X", "Lea_Stream", "Joshi_Boy", "Marius_404",
+      "Steffen_S"
+    ];
+
+    const chatColors = [
+      "#ff6b6b", "#4ade80", "#60a5fa", "#fbbf24", "#c084fc",
+      "#f472b6", "#2dd4bf", "#fb923c", "#a3e635", "#38bdf8"
+    ];
+
+    const chatLines = [
+      "BeastModeOn verdient einfach ALLES nach dem Modjahr!! ⚔️❤️",
+      "W Website, bester Mod im Chat!",
+      "Max mach die Kreditkarte heiß 💳🔥",
+      "Der Dolly Noire Rucksack ist einfach zu clean",
+      "GO BILLS!! 🏈🔥",
+      "PlayStation Portal für #Happywife #Happylife, absoluter Ehrenmann",
+      "Sogar an die Verlobte gedacht mit dem Buch, W Mod ❤️",
+      "Für den Kleinen das Polizeiauto 🚓 mega süß!",
+      "TrySanta gönnt heute alles, ich spüre es 🎅",
+      "Die 30th Celebration Box muss safe in den Warenkorb!",
+      "Zelda Ocarina of Time auf Switch 2 = Pflichtkauf",
+      "Kreditkarte glüht schon vom Zuschauen 😂",
+      "W Stream, frohe Weihnachten an alle!! 🎄✨",
+      "Klick mal auf den roten Button Max 😂😂",
+      "Versuch mal auf 'Nö, zu teuer' zu drücken PepeLaugh",
+      "BeastModeOn 10/10 Präsentation",
+      "Gönn ihm Max, das ganze Jahr den Chat gerettet ⚔️",
+      "Nicht mal 600€, das sind für Max 2 Pokémon Packs 😂",
+      "Chat spammt W für BeastModeOn!",
+      "W W W W W W W 🎄🎁",
+      "Weihnachtsstimmung auf 1000% hier ❄️",
+      "Druckausgabe beim Buch nehmen Max, nicht geizen! 📖",
+      "Ehrenmann-Barometer muss auf 100%!!"
+    ];
+
+    let shuffledUsers = [];
+    let userIdx = 0;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getNextUser() {
+      if (userIdx >= shuffledUsers.length) {
+        shuffledUsers = shuffle(chatUserPool);
+        userIdx = 0;
+      }
+      return shuffledUsers[userIdx++];
+    }
+
+    function pushCustomChat(text) {
+      const box = document.getElementById("chat-messages");
+      const user = getNextUser();
+      const color = chatColors[Math.floor(Math.random() * chatColors.length)];
+      const div = document.createElement("div");
+      div.className = "chat-msg";
+      div.innerHTML = `<span class="chat-user" style="color:${color}">${user}:</span><span>${text}</span>`;
+      box.appendChild(div);
+      while (box.children.length > 40) {
+        box.removeChild(box.firstChild);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Seed initial chat
+    for (let i = 0; i < 7; i++) {
+      pushCustomChat(chatLines[i % chatLines.length]);
+    }
+    setInterval(() => {
+      const line = chatLines[Math.floor(Math.random() * chatLines.length)];
+      pushCustomChat(line);
+    }, 2400);
+
+    // Runaway Red Button (Fullscreen Escape + 110px Proximity Radar)
+    const btnNo = document.getElementById("btn-no");
+    const escapeCounterEl = document.getElementById("escape-counter");
+    let escapeCount = 0;
+    let isEscaped = false;
+    let lastJumpTime = 0;
+
+    const taunts = [
+      "❌ Nö, zu teuer!",
+      "🏃‍♂️ Zu langsam, Max!",
+      "😂 Erwischt mich eh nicht!",
+      "💳 Einfach gönnen!",
+      "🎅 TrySanta sagt NEIN zu Nein!",
+      "💨 Tschüssikowski!",
+      "⚔️ Mod-Schutzschild aktiv!",
+      "🎁 Klick einfach Grün!"
+    ];
+
+    function jumpButtonAway(pointerX, pointerY) {
+      const now = Date.now();
+      if (now - lastJumpTime < 120) return;
+      lastJumpTime = now;
+
+      escapeCount++;
+      if (!isEscaped) {
+        isEscaped = true;
+        btnNo.classList.add("escaped");
+      }
+
+      btnNo.textContent = taunts[escapeCount % taunts.length];
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const rect = btnNo.getBoundingClientRect();
+      const bw = rect.width || 180;
+      const bh = rect.height || 52;
+      const pad = 24;
+
+      const minDist = Math.max(350, vw * 0.45);
+      let bestX = pad;
+      let bestY = pad;
+      let bestDist = -1;
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const rx = pad + Math.random() * Math.max(10, vw - bw - pad * 2);
+        const ry = 60 + Math.random() * Math.max(10, vh - bh - 80);
+        const cx = rx + bw / 2;
+        const cy = ry + bh / 2;
+        const d = Math.hypot(cx - pointerX, cy - pointerY);
+
+        if (d >= minDist) {
+          bestX = rx;
+          bestY = ry;
+          bestDist = d;
+          break;
+        }
+        if (d > bestDist) {
+          bestDist = d;
+          bestX = rx;
+          bestY = ry;
+        }
+      }
+
+      btnNo.style.left = `${bestX}px`;
+      btnNo.style.top = `${bestY}px`;
+      escapeCounterEl.textContent = `🏃‍♂️ Fluchtversuche abgewehrt: ${escapeCount}× — Gib einfach auf, Max!`;
+    }
+
+    btnNo.addEventListener("mouseenter", (e) => jumpButtonAway(e.clientX, e.clientY));
+    btnNo.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      const t = e.touches[0];
+      jumpButtonAway(t ? t.clientX : window.innerWidth / 2, t ? t.clientY : window.innerHeight / 2);
+    }, { passive: false });
+
+    document.addEventListener("mousemove", (e) => {
+      const rect = btnNo.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      if (dist < 110) {
+        jumpButtonAway(e.clientX, e.clientY);
+      }
+    });
+
+    document.getElementById("btn-yes").addEventListener("click", () => {
+      launchConfetti(160);
+      showToast("🎉 W TRYSANTA!! Ab zur Amazon-Wunschliste!");
+    });
+
+    // Snowfall Canvas (145 flakes + Storm Toggle)
+    const snowCanvas = document.getElementById("snow-canvas");
+    const sCtx = snowCanvas.getContext("2d");
+    let snowMode = "normal"; // normal | storm | off
+    let flakes = [];
+
+    function resizeCanvases() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      flakes = [];
+      for (let i = 0; i < 145; i++) {
+        flakes.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.2 + Math.random() * 3.4,
+          speedY: 0.7 + Math.random() * 1.8,
+          speedX: (Math.random() - 0.5) * 0.8,
+          alpha: 0.35 + Math.random() * 0.65
+        });
+      }
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowMode !== "off") {
+        const multY = snowMode === "storm" ? 2.8 : 1;
+        const windX = snowMode === "storm" ? 3.2 : 0;
+
+        for (const f of flakes) {
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          sCtx.fill();
+
+          f.y += f.speedY * multY;
+          f.x += f.speedX + windX;
+
+          if (f.y > snowCanvas.height + 5) {
+            f.y = -5;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width + 5) f.x = -5;
+          if (f.x < -5) f.x = snowCanvas.width + 5;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    document.getElementById("snow-toggle").addEventListener("click", (e) => {
+      if (snowMode === "normal") {
+        snowMode = "storm";
+        e.currentTarget.textContent = "🌨️ Schnee: Schneesturm";
+      } else if (snowMode === "storm") {
+        snowMode = "off";
+        e.currentTarget.textContent = "☀️ Schnee: Aus";
+      } else {
+        snowMode = "normal";
+        e.currentTarget.textContent = "❄️ Schnee: Normal";
+      }
+    });
+
+    // Confetti Canvas
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+
+    function launchConfetti(count = 70) {
+      const colors = ["#9146ff", "#fbbf24", "#22c55e", "#ef4444", "#ffffff", "#38bdf8"];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -6 - Math.random() * 10,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+    }
+
+    function drawConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter((p) => p.life > 0.02);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.life -= 0.012;
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+      }
+      cCtx.globalAlpha = 1;
+      requestAnimationFrame(drawConfetti);
+    }
+
+    // Init
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+    initSnow();
+    drawSnow();
+    drawConfetti();
+    renderItems();
+    updateDashboard();
+  </script>
+</body>
+</html>
